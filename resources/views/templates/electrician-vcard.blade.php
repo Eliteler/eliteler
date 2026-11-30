@@ -1013,7 +1013,7 @@
     {{-- ============================================================ SCRIPTS ============================================================ --}}
     <script src="{{ url('js/jquery.min.js') }}"></script>
     <script src="{{ url('js/smooth-scroll.polyfills.min.js') }}"></script>
-    <script type="text/javascript" src="{{ url('app/js/footer.js') }}"></script>
+    <script type="text/javascript" src="{{ url('app/js/footer.js') }}?v={{ @filemtime(public_path('app/js/footer.js')) }}"></script>
     <script src="{{ url('js/flatpickr.min.js') }}"></script>
     <script src="{{ url('js/swiper-bundle.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

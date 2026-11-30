@@ -1499,7 +1499,7 @@
     <script src="{{ url('js/flatpickr.min.js') }}"></script>
 
     {{-- Other JS --}}
-    <script type="text/javascript" src="{{ url('app/js/footer.js') }}"></script>
+    <script type="text/javascript" src="{{ url('app/js/footer.js') }}?v={{ @filemtime(public_path('app/js/footer.js')) }}"></script>
 
     {{-- Swiper JS --}}
     <script src="{{ url('js/swiper-bundle.min.js') }}"></script>

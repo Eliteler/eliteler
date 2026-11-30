@@ -9,27 +9,62 @@ var scroll = new SmoothScroll('a[href*="#"]');
 function closeCookie() {
     $(".cookie-consent").fadeOut(300);
 }
-// Soft, repeating flash on the QR download buttons so visitors notice them before pressing
+// QR download buttons: a soft repeating glow while idle, and a clear flash on the button when it is pressed
 (function () {
     "use strict";
-    function addPulse() {
+    var STYLE_ID = "qr-download-flash-style";
+
+    function addStyle() {
+        if (document.getElementById(STYLE_ID)) { return; }
+        var style = document.createElement("style");
+        style.id = STYLE_ID;
+        style.textContent =
+            "@keyframes qrDownloadPulse{" +
+            "0%,55%,100%{filter:brightness(1);box-shadow:0 0 0 0 transparent;}" +
+            "70%{filter:brightness(1.3);box-shadow:0 0 0 5px rgba(255,255,255,.6),0 0 0 7px rgba(0,0,0,.12),0 0 14px 5px rgba(255,255,255,.45);}" +
+            "85%{filter:brightness(1.1);box-shadow:0 0 0 10px rgba(255,255,255,0),0 0 0 12px rgba(0,0,0,0),0 0 18px 8px rgba(255,255,255,0);}}" +
+            ".qr-download-pulse{animation:qrDownloadPulse 2.4s ease-in-out infinite;}" +
+            "@keyframes qrDownloadPop{0%{transform:scale(1);}35%{transform:scale(1.22);}100%{transform:scale(1);}}" +
+            ".qr-download-pop{animation:qrDownloadPop .45s ease-out 1 !important;}" +
+            "@keyframes qrDownloadBurst{" +
+            "0%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.95),0 0 0 2px rgba(0,0,0,.35),0 0 24px 10px rgba(255,255,255,.9);}" +
+            "45%{opacity:.85;transform:scale(1.9);box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 0 12px rgba(0,0,0,.18),0 0 46px 22px rgba(255,255,255,.75);}" +
+            "100%{opacity:0;transform:scale(3);box-shadow:0 0 0 22px rgba(255,255,255,0),0 0 0 24px rgba(0,0,0,0),0 0 60px 30px rgba(255,255,255,0);}}" +
+            ".qr-download-burst{position:fixed;background:#fff;pointer-events:none;z-index:2147483647;animation:qrDownloadBurst .7s ease-out 1 forwards;}" +
+            "@media (prefers-reduced-motion: reduce){.qr-download-pulse{animation:none;}}";
+        document.head.appendChild(style);
+    }
+
+    // Bright burst that starts on the button and spreads out, plus a quick "pop" of the button itself
+    function flash(button) {
+        if (!button || !button.getBoundingClientRect) { return; }
+        addStyle();
+        var rect = button.getBoundingClientRect();
+        var burst = document.createElement("div");
+        burst.className = "qr-download-burst";
+        burst.style.left = rect.left + "px";
+        burst.style.top = rect.top + "px";
+        burst.style.width = rect.width + "px";
+        burst.style.height = rect.height + "px";
+        burst.style.borderRadius = window.getComputedStyle(button).borderRadius || "9999px";
+        document.body.appendChild(burst);
+        setTimeout(function () { if (burst.parentNode) { burst.parentNode.removeChild(burst); } }, 750);
+
+        button.classList.add("qr-download-pop");
+        setTimeout(function () { button.classList.remove("qr-download-pop"); }, 480);
+    }
+    window.qrDownloadFlash = flash;
+
+    function setup() {
         var buttons = document.querySelectorAll('[onclick*="downloadQr"]');
         if (!buttons.length) { return; }
-        if (!document.getElementById("qr-download-pulse-style")) {
-            var style = document.createElement("style");
-            style.id = "qr-download-pulse-style";
-            style.textContent =
-                "@keyframes qrDownloadPulse{" +
-                "0%,55%,100%{filter:brightness(1);box-shadow:0 0 0 0 transparent;}" +
-                "70%{filter:brightness(1.35);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 0 14px 4px rgba(255,255,255,.45);}" +
-                "85%{filter:brightness(1.1);box-shadow:0 0 0 10px rgba(255,255,255,0),0 0 18px 8px rgba(255,255,255,0);}}" +
-                ".qr-download-pulse{animation:qrDownloadPulse 2.4s ease-in-out infinite;}" +
-                "@media (prefers-reduced-motion: reduce){.qr-download-pulse{animation:none;}}";
-            document.head.appendChild(style);
+        addStyle();
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].classList.add("qr-download-pulse");
+            buttons[i].addEventListener("click", function () { flash(this); });
         }
-        for (var i = 0; i < buttons.length; i++) { buttons[i].classList.add("qr-download-pulse"); }
     }
-    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", addPulse); } else { addPulse(); }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", setup); } else { setup(); }
 })();
 function downloadQr(url, size, name) {
     "use strict";

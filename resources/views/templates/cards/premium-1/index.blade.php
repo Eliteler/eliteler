@@ -1331,7 +1331,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="text/javascript" src="{{ url('js/smooth-scroll.polyfills.min.js') }}"></script>
-    <script type="text/javascript" src="{{ url('app/js/footer.js') }}"></script>
+    <script type="text/javascript" src="{{ url('app/js/footer.js') }}?v={{ @filemtime(public_path('app/js/footer.js')) }}"></script>
     <script type="text/javascript" src="{{ url('js/jquery-qrcode.min.js') }}"></script>
 
     <!-- Flatpickr JS -->
