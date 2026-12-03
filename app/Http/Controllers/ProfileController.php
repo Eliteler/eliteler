@@ -996,7 +996,12 @@ class ProfileController extends Controller
         $profilePath = public_path(ltrim($business_card->profile ?? '', '/'));
         $defaultProfile = public_path('images/default-profile.jpg');
 
-        if (!empty($business_card->profile) && file_exists($profilePath)) {
+        // Logo as a compact JPEG, so it is always included whatever the size of the uploaded file
+        $logoPhoto = !empty($business_card->profile) ? card_vcard_photo($profilePath) : null;
+
+        if ($logoPhoto !== null) {
+            $vcard->addPhotoContent($logoPhoto);
+        } elseif (!empty($business_card->profile) && file_exists($profilePath)) {
             // iOS fails to parse vCard if base64 image exceeds ~200-300KB
             if (filesize($profilePath) <= 300000) {
                 $vcard->addPhoto($profilePath);

@@ -533,3 +533,44 @@ if (! function_exists('card_copyright_label')) {
         return (string) ($card->title ?? '');
     }
 }
+
+if (! function_exists('card_vcard_photo')) {
+    /**
+     * Card logo as a compact JPEG for the contact file (.vcf): at most $max px on the long side,
+     * transparent areas on white. Phones reject contact files with a large embedded image, and
+     * most uploaded logos are 300 KB+ PNGs, so the logo is always re-encoded (usually 15-40 KB).
+     * Returns null when the file is missing or is not a raster image (e.g. SVG).
+     */
+    function card_vcard_photo(?string $path, int $max = 400): ?string
+    {
+        if (! $path || ! is_file($path) || ! function_exists('imagecreatefromstring')) {
+            return null;
+        }
+
+        try {
+            $data = @file_get_contents($path);
+            $src = $data !== false ? @imagecreatefromstring($data) : false;
+            if (! $src) {
+                return null;
+            }
+
+            $w = imagesx($src);
+            $h = imagesy($src);
+            $scale = min(1, $max / max($w, $h, 1));
+            $nw = max(1, (int) round($w * $scale));
+            $nh = max(1, (int) round($h * $scale));
+
+            $dst = imagecreatetruecolor($nw, $nh);
+            imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+            imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+
+            ob_start();
+            imagejpeg($dst, null, 85);
+            $jpeg = ob_get_clean();
+
+            return $jpeg !== false && $jpeg !== '' ? $jpeg : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+}
