@@ -1292,7 +1292,7 @@
                                         <div class="flex pt-5 px-3 m-auto font-semibol text-sm flex-col md:flex-row max-w-6xl">
                                             <div class="mt-2 text-[{{ $custom_styles['sub_title_color'] }}]">
                                                 @if (!empty($card_details->copyright) || !empty($card_details->copyright_url))
-                                                    {{ __('Copyright') }} &copy; {{ date('Y') }} <a class="text-[{{ $custom_styles['title_color'] }}]" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}
+                                                    <bdi>{{ __('Copyright') }} &copy; {{ date('Y') }} <a class="text-[{{ $custom_styles['title_color'] }}]" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}</bdi>
                                                 @else
                                                 {{ __('Copyright') }} &copy;
                                                 <a class="text-[{{ $custom_styles['title_color'] }}]"

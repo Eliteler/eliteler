@@ -1302,7 +1302,7 @@
                                     <div class="py-6">
                                         <div class="mt-2 text-gray-700 w-full text-center">
                                             @if (!empty($card_details->copyright) || !empty($card_details->copyright_url))
-                                                {{ __('Copyright') }} &copy; {{ date('Y') }} <a class="text-blue-600" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}
+                                                <bdi>{{ __('Copyright') }} &copy; {{ date('Y') }} <a class="text-blue-600" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}</bdi>
                                             @else
                                             {{ __('Copyright') }} &copy;
                                             <a class="text-blue-600" href="{{ url()->current() }}">
