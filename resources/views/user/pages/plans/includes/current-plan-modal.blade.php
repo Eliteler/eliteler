@@ -154,7 +154,7 @@
                 </div>
 
                 <!-- vCard Features -->
-                @if ($plan->plan_type == 'BOTH' || $plan->plan_type == 'VCARD')
+                @if (in_array($currentPlan->plan_type ?? 'BOTH', ['BOTH', 'VCARD']))
                     <div class="card mb-4">
                         <div class="card-header">
                             <span class="section-icon bg-blue-lt text-blue me-2">
@@ -253,7 +253,7 @@
                 @endif
 
                 <!-- Store Features -->
-                @if ($plan->plan_type == 'BOTH' || $plan->plan_type == 'STORE')
+                @if (in_array($currentPlan->plan_type ?? 'BOTH', ['BOTH', 'STORE']))
                     <div class="card mb-4">
                         <div class="card-header">
                             <span class="section-icon bg-purple-lt text-purple me-2">
