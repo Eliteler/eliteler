@@ -416,7 +416,7 @@
                         <!-- Add to Contact -->
                         <div class="w-full px-2 mb-2 md:mb-0 add-to-contact border-t shadow-lg lg:hidden">
                             <a class="flex px-5 py-3 items-center justify-center bg-purple-500 hover:bg-purple-600 text-sm leading-6 font-bold text-white rounded-xl transition duration-200"
-                                href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}">
+                                href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}">
                                 <svg xmlns="http://www.w3.org/2000/svg"
                                     class="icon icon-tabler icon-tabler-address-book mr-3" width="24"
                                     height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"

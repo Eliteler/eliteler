@@ -296,7 +296,7 @@
                                     <!-- Add to Contact -->
                                     <div class="w-1/2 md:w-1/3 px-2 mb-2 md:mb-0 hidden lg:block md:block">
                                         <a class="flex justify-center py-2 text-sm text-white bg-pink-500 hover:bg-pink-600 rounded transition duration-200"
-                                            href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}">
+                                            href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-address-book" width="24"
                                                 height="24" viewBox="0 0 24 24" stroke-width="2"
@@ -1239,7 +1239,7 @@
                         <!-- Add to Contact -->
                         <div class="w-full px-2 mb-2 md:mb-0 add-to-contact lg:hidden">
                             <a class="flex justify-center py-2 text-sm text-white bg-pink-500 hover:bg-pink-600 rounded transition duration-200"
-                                href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}">
+                                href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}">
                                 <svg xmlns="http://www.w3.org/2000/svg"
                                     class="icon icon-tabler icon-tabler-address-book mr-3" width="24"
                                     height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"

@@ -917,7 +917,7 @@
                         onclick="document.getElementById('booking-section')?.scrollIntoView({behavior:'smooth'})">
                         <i class="fas fa-calendar-alt"></i><span>{{ __('Book') }}</span>
                     </button>
-                    <a href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}"
+                    <a href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}"
                         class="nav-item nav-item-center">
                         <i class="fas fa-id-card"></i><span>{{ __('Save') }}</span>
                     </a>

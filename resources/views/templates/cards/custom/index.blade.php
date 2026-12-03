@@ -1361,7 +1361,7 @@
 
                     <!-- Download Icon -->
                     <div class="flex-1 flex items-center justify-center">
-                        <a href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}"
+                        <a href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}"
                             class="p-3 @if ($buttonBackgroundType == 'single_color') bg-[{{ $buttonBackgroundColor }}] @endif
                             @if ($buttonBackgroundType == 'gradient') bg-gradient-to-r from-[{{ $buttonGradientFrom }}] to-[{{ $buttonGradientTo }}] @endif
                             rounded-full">

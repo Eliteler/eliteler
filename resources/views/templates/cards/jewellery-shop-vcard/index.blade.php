@@ -913,7 +913,7 @@
                     <button class="nav-item"
                         onclick="document.getElementById('booking-section')?.scrollIntoView({behavior:'smooth'})"><i
                             class="far fa-calendar-alt"></i></button>
-                    <a href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}"
+                    <a href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}"
                         class="nav-item"><i class="fas fa-user-plus"></i></a>
                     <button class="nav-item" onclick="toggleScanModal(true)"><i class="fas fa-qrcode"></i></button>
                     <button class="nav-item" onclick="toggleWhatsAppModal(true)"><i

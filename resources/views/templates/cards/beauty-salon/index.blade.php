@@ -971,7 +971,7 @@ if (!empty($custom_js)) {
                     </button>
                 </div>
                 <div class="flex-1 flex items-center justify-center">
-                    <a href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}"
+                    <a href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}"
                         class="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6F52] bg-[#F5F2EB] border border-[#5F6F52]/30 shadow-sm">
                         <i class="fas fa-download text-sm"></i>
                     </a>

@@ -1309,7 +1309,7 @@ if (!empty($custom_js)) {
                     </div>
 
                     <div class="flex-1 flex items-center justify-center">
-                        <a href="#" onclick="event.preventDefault(); downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')" title="{{ __('Download QR as PNG') }}"
+                        <a href="{{ config('app.url') }}/download/{{ $business_card_details->card_id }}"
                             class="bb-icon-btn p-3 rounded-full">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
