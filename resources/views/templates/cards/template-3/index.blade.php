@@ -182,9 +182,17 @@
                                     {{-- Business name --}}
                                     <div class="relative my-3">
                                         <div class="flex">
-                                            <h2 class="font-medium">{{ $business_card_details->title }}</h2>
+                                            <h2 style="{{ card_align_style($card_details, 'title') }}" class="font-medium">{{ $business_card_details->title }}</h2>
                                         </div>
-                                        <p class="text-sm text-gray-500">{{ $card_details->sub_title }}</p>
+                                        <p style="{{ card_align_style($card_details, 'subtitle') }}" class="text-sm text-gray-500">{{ $card_details->sub_title }}</p>
+                                        {{-- Second title / sub title --}}
+                                        {!! card_title2_font_link($card_details) !!}
+                                        @if (!empty($card_details->title2))
+                                        <p style="{{ card_align_style($card_details, 'title2') }}" class="text-sm text-gray-500"><strong>{{ $card_details->title2 }}</strong></p>
+                                        @endif
+                                        @if (!empty($card_details->subtitle2))
+                                        <p style="{{ card_align_style($card_details, 'subtitle2') }}" class="text-sm text-gray-500">{{ $card_details->subtitle2 }}</p>
+                                        @endif
                                     </div>
 
                                     {{-- Business description --}}
@@ -1112,7 +1120,7 @@
                                 <div class="flex flex-wrap pt-6 -mx-2">
                                     <!-- Facebook -->
                                     <div class="w-1/5 md:w-1/5 px-2 mb-2 md:mb-0">
-                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200"
+                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200" style="background-color: #1877F2 !important;"
                                             href="{{ $shareComponent['facebook'] }}" target="_blank">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-brand-facebook" width="24"
@@ -1129,7 +1137,7 @@
 
                                     <!-- X (Twitter) -->
                                     <div class="w-1/5 md:w-1/5 px-2 mb-2 md:mb-0">
-                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200"
+                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200" style="background-color: #1DA1F2 !important;"
                                             href="{{ $shareComponent['twitter'] }}" target="_blank">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-brand-x" width="24"
@@ -1145,7 +1153,7 @@
 
                                     <!-- Linked In -->
                                     <div class="w-1/5 md:w-1/5 px-2 mb-2 md:mb-0">
-                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200"
+                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200" style="background-color: #0A66C2 !important;"
                                             href="{{ $shareComponent['linkedin'] }}" target="_blank">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-brand-linkedin" width="24"
@@ -1166,7 +1174,7 @@
 
                                     <!-- Telegram -->
                                     <div class="w-1/5 md:w-1/5 px-2 mb-2 md:mb-0">
-                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200"
+                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200" style="background-color: #26A5E4 !important;"
                                             href="{{ $shareComponent['telegram'] }}" target="_blank">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-brand-telegram" width="24"
@@ -1181,7 +1189,7 @@
 
                                     <!-- WhatsApp -->
                                     <div class="w-1/5 md:w-1/5 px-2 mb-2 md:mb-0">
-                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200"
+                                        <a class="flex justify-center py-2 text-sm text-white bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 rounded transition duration-200" style="background-color: #25D366 !important;"
                                             href="{{ $shareComponent['whatsapp'] }}" target="_blank">
                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                 class="icon icon-tabler icon-tabler-brand-whatsapp" width="24"
@@ -1288,7 +1296,7 @@
                     <div class="modal-content py-4 text-left px-6">
                         <div class="justify-between items-center px-6 qr-code"></div>
                         <a id="download"
-                            onclick="downloadQr('{{ config('app.url') . route('dynamic.card', $business_card_details->card_id, false) }}', 500)"
+                            onclick="downloadQr('{{ card_public_url($business_card_details) }}', 500, '{{ addslashes($card_details->title) }}')"
                             class="mt-3 cursor-pointer w-full flex justify-center items-center content-center bg-{{ $themeColor }}-500 hover:bg-{{ $themeColor }}-600 shadow-lg hover:shadow-lg h-8 w-8 mr-4 rounded fill-current text-white qr-code-download">
                             <span>{{ __('Download') }}</span>
                         </a>
@@ -1578,6 +1586,10 @@
                     errorMessage1.classList.add('hidden');
                     successMessage1.classList.remove('hidden');
                     successMessage1.innerHTML = data.message || 'Your service has been successfully booked!';
+                    if (data.whatsapp_url) {
+                        successMessage1.innerHTML += ' <a href="' + data.whatsapp_url + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">{{ __('Send booking details via WhatsApp') }}</a>';
+                        window.open(data.whatsapp_url, '_blank');
+                    }
                 } else {
                     successMessage1.classList.add('hidden');
                     errorMessage1.classList.remove('hidden');
@@ -1782,7 +1794,7 @@
         window.onload = function() {
             "use strict";
 
-            updateQr(`{{ config('app.url') . route('dynamic.card', $business_card_details->card_id, false) }}`);
+            updateQr(`{{ card_public_url($business_card_details) }}`);
         };
     </script>
     <script>
