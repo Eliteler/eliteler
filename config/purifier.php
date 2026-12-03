@@ -29,8 +29,8 @@ return [
             'HTML.Allowed'             => 'iframe[src|width|height|class|frameborder],div[style|class],p[style|class],span[style|class],b,strong,i,em,u,a[href|title|style|class],ul[style|class],ol[style|class],li[style|class],br,img[style|width|height|alt|src|class],h1[style|class],h2[style|class],h3[style|class],h4[style|class],h5[style|class],h6[style|class],blockquote,pre,font[color],table[style|class],td[style|class],tr[style|class],tbody[style|class]',
             'HTML.SafeIframe'          => true,
             'URI.SafeIframeRegexp'     => '%^(http://|https://|//)(.vimeo.com/video/|api.soundcloud.com/tracks/|www\.youtube\.com/embed/)%',
-            'CSS.AllowedProperties'    => 'font,font-size,font-weight,font-style,font-family,text-decoration,padding-left,padding,color,background-color,text-align,line-height,width,margin-left,height,margin-right,margin-top,margin-bottom,display,position,border,border-radius',
-            'CSS.AllowTricky'          => true,  // display, position, visibility, overflow
+            'CSS.AllowedProperties'    => 'font,font-size,font-weight,font-style,font-family,text-decoration,padding-left,padding,color,background-color,text-align,line-height,width,margin-left,height,margin-right,margin-top,margin-bottom,display,border,border-radius',
+            'CSS.AllowTricky'          => true,  // display, visibility, overflow ('position' needs CSS.Trusted: do not list it)
             'CSS.Proprietary'          => true,  // border-radius, opacity
             'CSS.MaxImgLength'         => null,
             'AutoFormat.AutoParagraph' => false,
