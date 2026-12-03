@@ -385,8 +385,8 @@
                                         <div
                                             class="flex pb-3 m-auto pt-5 font-semibold text-sm flex-col md:flex-row max-w-6xl">
                                             <div class="mt-2">
-                                                @if (!empty($card_details->copyright))
-                                                    <a class="text-gray-500" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ $card_details->copyright }}</a>
+                                                @if (!empty($card_details->copyright) || !empty($card_details->copyright_url))
+                                                    {{ __('Copyright') }} &copy; {{ date('Y') }} <a class="text-gray-500" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}
                                                 @else
                                                 {{ __('Copyright') }} &copy; {{ now()->year }} {{ __('by') }}
                                                 <a class="text-gray-500" href="{{ url()->current() }}">

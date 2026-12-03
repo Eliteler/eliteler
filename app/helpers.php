@@ -503,3 +503,33 @@ if (! function_exists('showcase_cards')) {
         })->all();
     }
 }
+
+if (! function_exists('card_copyright_label')) {
+    /**
+     * Text of the link inside the standard copyright line of a card
+     * ("Copyright © <year> <link>. All Rights Reserved.").
+     * The customer's name when set (a typed "©", "Copyright", year or
+     * "All rights reserved" is dropped: the standard line already has them);
+     * otherwise the domain of the copyright link; otherwise the card title.
+     */
+    function card_copyright_label($card): string
+    {
+        $text = trim((string) ($card->copyright ?? ''));
+        $text = trim((string) preg_replace('~^(?:(?:copyright|©|&copy;|\(c\))\s*)*(?:\d{4}\s*[-–,]?\s*)*~iu', '', $text));
+        $text = trim((string) preg_replace('~[\s.,|-]*all rights reserved\.?$~iu', '', $text));
+
+        if ($text !== '') {
+            return $text;
+        }
+
+        $url = trim((string) ($card->copyright_url ?? ''));
+        if ($url !== '') {
+            $host = parse_url(preg_match('~^https?://~i', $url) ? $url : 'https://' . $url, PHP_URL_HOST);
+            if ($host) {
+                return (string) preg_replace('~^www\.~i', '', $host);
+            }
+        }
+
+        return (string) ($card->title ?? '');
+    }
+}

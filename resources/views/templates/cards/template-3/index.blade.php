@@ -1206,8 +1206,7 @@
                                         class="flex pb-5 m-auto pt-5 font-semibold text-sm flex-col md:flex-row max-w-6xl">
                                         <div class="mt-2">
                                             {{ __('Copyright') }} &copy; {{ now()->year }} {{ __('by') }}
-                                            <a class="text-{{ $themeColor }}-500" href="{{ url()->current() }}">
-                                                {{ $card_details->title }} </a>
+                                            <a class="text-{{ $themeColor }}-500" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>
                                             <span id="year"></span>{{ __('. All Rights Reserved.') }}
                                         </div>
                                     </div>

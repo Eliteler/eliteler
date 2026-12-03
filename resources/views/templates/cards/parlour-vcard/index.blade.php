@@ -881,7 +881,7 @@ if (!empty($custom_js)) {
                                 <div
                                     class="pb-2 pt-6 text-center text-[11px] text-[#887D78] font-semibold tracking-wide">
                                     {{ __('Copyright') }} &copy; <a class="text-[#C59B78] hover:underline"
-                                        href="{{ url()->current() }}">{{ $card_details->title }}</a>.
+                                        href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>.
                                     {{ __('All Rights Reserved.') }}
                                 </div>
 

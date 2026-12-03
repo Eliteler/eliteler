@@ -892,8 +892,8 @@
                             <div class="gold-rule" style="margin-bottom:16px;"></div>
                             <p>
                                 @if ($plan_details['hide_branding'] == 1)
-                                    @if (!empty($card_details->copyright))
-                                        <a href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ $card_details->copyright }}</a>
+                                    @if (!empty($card_details->copyright) || !empty($card_details->copyright_url))
+                                        {{ __('Copyright') }} &copy; {{ date('Y') }} <a href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}
                                     @else
                                     &copy; <a href="{{ url()->current() }}">{{ $card_details->title }}</a> <span
                                         id="year"></span>. {{ __('All Rights Reserved.') }}

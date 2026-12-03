@@ -1192,8 +1192,8 @@
                             <div class="branding-content">
                                 @if ($plan_details['hide_branding'] == 1)
                                     <p class="branding-text">
-                                        @if (!empty($card_details->copyright))
-                                            <a class="branding-link" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ $card_details->copyright }}</a>
+                                        @if (!empty($card_details->copyright) || !empty($card_details->copyright_url))
+                                            {{ __('Copyright') }} &copy; {{ date('Y') }} <a class="branding-link" href="{{ card_copyright_href($card_details) }}" @if (card_copyright_is_external($card_details)) target="_blank" rel="noopener" @endif>{{ card_copyright_label($card_details) }}</a>. {{ __('All Rights Reserved.') }}
                                         @else
                                         {{ __('Copyright') }} &copy;
                                         <a class="branding-link" href="{{ url()->current() }}">

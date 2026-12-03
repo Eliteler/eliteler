@@ -389,12 +389,12 @@
                                                         value="{{ $business_card->subtitle2 }}" placeholder="{{ __('Optional second sub title') }}" maxlength="191">
                                                 </div>
 
-                                                <!-- Custom Copyright Text -->
+                                                <!-- Copyright Name (text of the link in the standard copyright line) -->
                                                 <div class="col-md-12">
-                                                    <label class="form-label" for="copyright">{{ __('Custom Copyright Text') }}</label>
+                                                    <label class="form-label" for="copyright">{{ __('Copyright Name') }}</label>
                                                     <input type="text" class="form-control" name="copyright" id="copyright"
-                                                        value="{{ $business_card->copyright }}" placeholder="{{ __('Leave empty to use the default copyright line') }}" maxlength="191">
-                                                    <small class="form-hint">{{ __('Shown in the card footer instead of the default copyright line.') }}</small>
+                                                        value="{{ $business_card->copyright }}" placeholder="{{ __('Leave empty to use the card title') }}" maxlength="191">
+                                                    <small class="form-hint">{{ __('The card footer always shows the full line: Copyright © :year [name]. All Rights Reserved. Only the name and its link can be changed.', ['year' => date('Y')]) }}</small>
                                                 </div>
 
                                                 <!-- Copyright Link -->
@@ -402,7 +402,7 @@
                                                     <label class="form-label" for="copyright_url">{{ __('Copyright Link (URL)') }}</label>
                                                     <input type="text" class="form-control" name="copyright_url" id="copyright_url"
                                                         value="{{ $business_card->copyright_url }}" placeholder="https://example.com" maxlength="191" dir="ltr">
-                                                    <small class="form-hint">{{ __('The copyright text will link to this address. Leave empty to link to the card itself.') }}</small>
+                                                    <small class="form-hint">{{ __('The name in the copyright line links to this address. Leave empty to link to the card itself.') }}</small>
                                                 </div>
 
                                                 <!-- Description TinyMCE -->

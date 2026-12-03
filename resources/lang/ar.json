@@ -7043,5 +7043,9 @@
     "A QR code that opens your card directly, with your card name on it.": "رمز QR يفتح بطاقتك مباشرة ويحمل اسمها.",
     "We set it up for you": "نجهّزها لك",
     "Send us your details and we deliver the card ready to share.": "أرسل لنا بياناتك ونسلّمك البطاقة جاهزة للمشاركة.",
-    "Request a custom card": "اطلب بطاقة مخصصة"
+    "Request a custom card": "اطلب بطاقة مخصصة",
+    "Copyright Name": "اسم صاحب الحقوق",
+    "Leave empty to use the card title": "اتركه فارغاً لاستخدام عنوان البطاقة",
+    "The card footer always shows the full line: Copyright © :year [name]. All Rights Reserved. Only the name and its link can be changed.": "يظهر في أسفل البطاقة دائماً السطر الكامل: حقوق الطبع والنشر © :year [الاسم]. جميع الحقوق محمية. يمكنك تغيير الاسم ورابطه فقط.",
+    "The name in the copyright line links to this address. Leave empty to link to the card itself.": "الاسم في سطر حقوق النشر يصبح رابطاً إلى هذا العنوان. اتركه فارغاً ليكون الرابط إلى البطاقة نفسها."
 }
