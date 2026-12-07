@@ -101,66 +101,66 @@ class EditCustomizationController extends Controller
             if ($request->type == 'title_color') {
                 $customStyles['title_color'] = $request->title_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'sub_title_color') {
                 $customStyles['sub_title_color'] = $request->sub_title_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'description_color') {
                 $customStyles['description_color'] = $request->description_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'layout') {
                 $customStyles['layout'] = $request->layout;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'profile_image_style') {
                 $customStyles['profile_image_style'] = $request->profile_image_style;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'font') {
                 $customStyles['font_family'] = $request->font;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'bg_style') {
                 $customStyles['background_type'] = $request->bg_style;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'background_color') {
                 $customStyles['background_color'] = $request->background_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'gradient_background_color') {
                 $customStyles['gradient_start'] = $request->gradient_from_color;
                 $customStyles['gradient_end']   = $request->gradient_end_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'background_image') {
                 $validator = Validator::make($request->all(), [
@@ -185,9 +185,9 @@ class EditCustomizationController extends Controller
                 // Update the business card custom styles
                 $customStyles['image_url'] = $imageUrl;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
 
                 return response()->json([
                     'status' => 'success',
@@ -197,66 +197,66 @@ class EditCustomizationController extends Controller
             } elseif ($request->type == 'button_bg_style') {
                 $customStyles['button_background_type'] = $request->button_bg_style;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'button_background_color') {
                 $customStyles['button_background_color'] = $request->button_background_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'button_gradient_background_color') {
                 $customStyles['button_gradient_start'] = $request->button_gradient_from_color;
                 $customStyles['button_gradient_end']   = $request->button_gradient_to_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'button_edge') {
                 $customStyles['button_edge'] = $request->button_edge;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'button_text_color') {
                 $customStyles['button_text_color'] = $request->button_text_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'button_icon_color') {
                 $customStyles['button_icon_color'] = $request->button_icon_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'heading_color') {
                 $customStyles['heading_color'] = $request->heading_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'card_edge') {
                 $customStyles['card_edge'] = $request->card_edge;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             } elseif ($request->type == 'bottom_bar_color') {
                 $customStyles['bottom_bar_color'] = $request->bottom_bar_color;
 
-                $card->update([
+                $card->forceFill([
                     'custom_styles' => json_encode($customStyles),
-                ]);
+                ])->save();
                 return response()->json(['status' => 'success', 'type' => $request->type]);
             }
         } else {
