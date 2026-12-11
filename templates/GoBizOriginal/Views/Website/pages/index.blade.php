@@ -595,7 +595,7 @@
                                             class="text-{{ $plan->recommended == 1 ? 'black' : 'white' }} hover:text-{{ $plan->recommended == 1 ? 'white' : 'black' }}">
                                             <div
                                                 class="px-9 py-4 border bg-{{ $plan->recommended == 1 ? 'white' : 'black' }} hover:bg-{{ $plan->recommended == 1 ? 'black' : 'white' }} overflow-hidden rounded-md">
-                                                {{ $plan->trial == 0 ? __('Sign up') : __('Start ') . $plan->trial . ' ' . __('Days Trial') }}
+                                                {{ $plan->trial == 0 ? __('Order Your Card Now') : __('Start ') . $plan->trial . ' ' . __('Days Trial') }}
                                             </div>
                                         </a>
                                     </button>
@@ -606,7 +606,7 @@
                                             class="text-{{ $plan->recommended == 1 ? 'black' : 'white' }} hover:text-{{ $plan->recommended == 1 ? 'white' : 'black' }}">
                                             <div
                                                 class="px-9 py-4 border bg-{{ $plan->recommended == 1 ? 'white' : 'black' }} hover:bg-{{ $plan->recommended == 1 ? 'black' : 'white' }} overflow-hidden rounded-md">
-                                                {{ __('Sign up') }}
+                                                {{ __('Order Your Card Now') }}
                                             </div>
                                         </a>
                                     </button>

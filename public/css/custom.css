@@ -838,8 +838,16 @@ div.table-responsive > div.dataTables_wrapper > div.row:last-child {
 }
 
 .custom-logo {
-    height: 3rem !important;
+    height: 3.5rem !important;
     filter: brightness(1) invert(0) !important;
+}
+
+/* Eliteler: larger logo in the user panel sidebar (desktop) */
+@media (min-width: 992px) {
+    .navbar-vertical .custom-logo {
+        height: 5.5rem !important;
+        width: auto !important;
+    }
 }
 
 [data-bs-theme="dark"] .iconpicker .iconpicker-item {

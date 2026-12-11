@@ -10,12 +10,12 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
     return (
         <Sidebar collapsible="icon" {...props}>
-            <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-4 group-data-[collapsible=icon]:px-2">
+            <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-4 group-data-[collapsible=icon]:px-2">
                 <Link href={route("admin.dashboard")} className="flex items-center">
                     <img
                         src={ui.appearance === "dark" ? app.logo_dark : app.logo}
                         alt={app.name}
-                        className="h-8 w-auto max-w-[170px] object-contain group-data-[collapsible=icon]:hidden"
+                        className="h-14 w-auto max-w-[200px] object-contain group-data-[collapsible=icon]:hidden"
                     />
                     <img
                         src={app.favicon}

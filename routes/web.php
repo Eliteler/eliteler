@@ -478,6 +478,11 @@ Route::group(['middleware' => 'Installer'], function () {
         Route::post('cards/{id}/showcase', [CreatedCardsController::class, 'toggleShowcase'])->name('cards.showcase')->middleware(['user.page.permission:customers', 'demo.mode']);
         Route::get('cards/leave-context', [CreatedCardsController::class, 'leaveContext'])->name('cards.leave')->middleware('user.page.permission:customers');
         Route::get('cards/{id}/edit', [CreatedCardsController::class, 'editCard'])->name('cards.edit')->middleware('user.page.permission:customers');
+        // Admin has the owner's full "Actions" menu on every card: open any owner page, duplicate, enable/disable, delete
+        Route::get('cards/{id}/open/{page}', [CreatedCardsController::class, 'openCard'])->name('cards.open')->middleware('user.page.permission:customers');
+        Route::post('cards/{id}/duplicate', [CreatedCardsController::class, 'duplicateCard'])->name('cards.duplicate')->middleware(['user.page.permission:customers', 'demo.mode']);
+        Route::post('cards/{id}/status', [CreatedCardsController::class, 'toggleStatus'])->name('cards.status')->middleware(['user.page.permission:customers', 'demo.mode']);
+        Route::post('cards/{id}/delete', [CreatedCardsController::class, 'deleteCard'])->name('cards.delete')->middleware(['user.page.permission:customers', 'demo.mode']);
 
         // Duplicate card / store in one user account to another user account
         Route::post('assign-card', [CustomerController::class, 'assignCard'])->name('assign.card')->middleware(['user.page.permission:customers', 'demo.mode']);

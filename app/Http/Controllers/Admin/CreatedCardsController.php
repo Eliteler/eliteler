@@ -16,6 +16,9 @@ namespace App\Http\Controllers\Admin;
 use App\BusinessCard;
 use App\User;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\User\CardController as UserCardController;
+use App\Http\Controllers\User\DuplicateController;
+use App\Http\Controllers\User\StoreController as UserStoreController;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -35,6 +38,34 @@ class CreatedCardsController extends Controller
     private const TABS = ['all', 'active', 'inactive', 'disabled'];
 
     private const SORTS = ['newest', 'oldest', 'visits', 'title'];
+
+    /** User-panel pages an administrator can open for a card (the owner's own "Actions" menu). */
+    private const CARD_PAGES = [
+        'vcard' => [
+            'edit'         => 'user.edit.card',
+            'preview'      => 'user.view.preview',
+            'domain'       => 'user.connect.domain',
+            'analytics'    => 'user.visitors',
+            'newsletters'  => 'user.newsletter',
+            'enquiries'    => 'user.enquiries',
+            'contacts'     => 'user.contacts',
+            'appointments' => 'user.appointments',
+            'bookings'     => 'user.all.service.booking',
+        ],
+        'store' => [
+            'edit'        => 'user.edit.store',
+            'preview'     => 'user.view.preview',
+            'domain'      => 'user.connect.domain',
+            'analytics'   => 'user.visitors',
+            'newsletters' => 'user.newsletter',
+            'categories'  => 'user.edit.categories',
+            'products'    => 'user.edit.products',
+            'orders'      => 'user.store.orders',
+        ],
+    ];
+
+    /** Themes without newsletter and service booking sections (same range as the user panel). */
+    private const LIMITED_THEMES = [588969111014, 588969111021];
 
     public function __construct()
     {
@@ -58,19 +89,45 @@ class CreatedCardsController extends Controller
      */
     public function editCard(Request $request, string $id)
     {
+        return $this->openCard($request, $id, 'edit');
+    }
+
+    /**
+     * Open any of the owner's own pages for a card/store (edit, preview, custom
+     * domain, analytics, enquiries, ...) in the user panel as administrator.
+     * Same list as the owner's "Actions" menu; see CARD_PAGES.
+     */
+    public function openCard(Request $request, string $id, string $page = 'edit')
+    {
         $card = BusinessCard::where('card_id', $id)->where('card_status', '!=', 'deleted')->first();
 
         if (! $card) {
             return redirect()->route('admin.created.cards')->with('failed', __('Card not found!'));
         }
 
+        $listRoute = $card->card_type === 'store' ? 'admin.created.stores' : 'admin.created.cards';
+        $route     = self::CARD_PAGES[$card->card_type === 'store' ? 'store' : 'vcard'][$page] ?? null;
+
+        if (! $route) {
+            return redirect()->route($listRoute)->with('failed', __('This page is not available for this card.'));
+        }
+
         $owner = User::where('user_id', $card->user_id)->first();
 
         if (! $owner) {
-            return redirect()->route('admin.created.cards')->with('failed', __('Unable to find user account!'));
+            return redirect()->route($listRoute)->with('failed', __('Unable to find user account!'));
         }
 
         if ((int) $owner->id !== (int) Auth::id()) {
+            // Only the super admin is switched to the owner inside the user panel (AdminCardContext)
+            if ((int) $request->user()->role_id !== 1) {
+                return redirect()->route($listRoute)->with('failed', __('Only the main administrator can open customer cards.'));
+            }
+
+            if ((int) $owner->role_id !== 2 || (int) $owner->status !== 1) {
+                return redirect()->route($listRoute)->with('failed', __(':name is not an active account.', ['name' => $owner->name]));
+            }
+
             $request->session()->put('admin_card_context', [
                 'owner_id' => $owner->id,
                 'card_id'  => $card->card_id,
@@ -80,7 +137,100 @@ class CreatedCardsController extends Controller
             $request->session()->forget('admin_card_context');
         }
 
-        return redirect()->route($card->card_type === 'store' ? 'user.edit.store' : 'user.edit.card', $card->card_id);
+        return redirect()->route($route, $card->card_id);
+    }
+
+    /** Duplicate a card/store inside its owner's account (same as the owner's "Duplicate"). */
+    public function duplicateCard(Request $request, string $id)
+    {
+        return $this->ownerAction($request, $id, 'duplicate');
+    }
+
+    /** Enable or disable a card/store (same as the owner's "Enable" / "Disable"). */
+    public function toggleStatus(Request $request, string $id)
+    {
+        return $this->ownerAction($request, $id, 'status');
+    }
+
+    /** Delete a card/store (same as the owner's "Delete"). */
+    public function deleteCard(Request $request, string $id)
+    {
+        return $this->ownerAction($request, $id, 'delete');
+    }
+
+    /**
+     * Run one of the owner's own card actions on their behalf. The user-panel
+     * controllers are reused as they are (plan limits, copied content, custom
+     * domain check), with the owner as the acting user for this call only.
+     */
+    private function ownerAction(Request $request, string $id, string $action)
+    {
+        $card = BusinessCard::where('card_id', $id)->where('card_status', '!=', 'deleted')->first();
+
+        if (! $card) {
+            return back()->with('failed', __('Card not found!'));
+        }
+
+        $owner = User::where('user_id', $card->user_id)->first();
+
+        if (! $owner) {
+            return back()->with('failed', __('Unable to find user account!'));
+        }
+
+        $enabling = $action === 'status' && $card->card_status !== 'activated';
+
+        // Duplicating and enabling are counted against the owner's plan
+        if ($action === 'duplicate' || $enabling) {
+            if ((int) $owner->status !== 1) {
+                return back()->with('failed', __(':name is not an active account.', ['name' => $owner->name]));
+            }
+
+            if (! json_decode($owner->plan_details ?? '')) {
+                return back()->with('failed', __(':name has no active plan. Assign a plan to this customer first.', ['name' => $owner->name]));
+            }
+        }
+
+        $admin   = Auth::user();
+        $isStore = $card->card_type === 'store';
+
+        $request->session()->forget(['success', 'failed']);
+        $request->query->set('id', $card->card_id);
+        $request->query->set('type', $isStore ? 'store' : 'vcard');
+
+        Auth::guard()->setUser($owner);
+
+        try {
+            match ($action) {
+                'duplicate' => app(DuplicateController::class)->duplicate($request),
+                'status'    => app(UserCardController::class)->cardStatus($request, $card->card_id),
+                'delete'    => $isStore
+                    ? app(UserStoreController::class)->deleteStore($request)
+                    : app(UserCardController::class)->deleteCard($request),
+            };
+        } catch (\Throwable $e) {
+            report($e);
+            $request->session()->forget('success');
+            $request->session()->flash('failed', __('Something went wrong!'));
+        } finally {
+            Auth::guard()->setUser($admin);
+        }
+
+        // The owner's controller explained why it refused (plan limit, custom domain, ...)
+        if ($request->session()->has('failed')) {
+            $request->session()->forget('success');
+
+            return back();
+        }
+
+        $message = match ($action) {
+            'duplicate' => __(':title was duplicated.', ['title' => $card->title]),
+            'delete'    => __(':title was deleted.', ['title' => $card->title]),
+            default     => $enabling
+                ? __(':title is now enabled.', ['title' => $card->title])
+                : __(':title is now disabled.', ['title' => $card->title]),
+        };
+
+        return back()->with('success', $message);
     }
 
     /**
@@ -186,6 +336,7 @@ class CreatedCardsController extends Controller
             ->select([
                 'business_cards.card_id', 'business_cards.title', 'business_cards.card_url', 'business_cards.custom_domain', 'business_cards.show_in_showcase',
                 'business_cards.card_status', 'business_cards.status', 'business_cards.created_at', 'business_cards.theme_id',
+                'business_cards.profile', 'users.plan_details as owner_plan_details',
                 'users.user_id as owner_id', 'users.name as owner_name', 'users.email as owner_email',
                 'users.plan_validity as owner_plan_validity', 'themes.theme_name',
             ])
@@ -203,11 +354,22 @@ class CreatedCardsController extends Controller
 
         $cards = $query->paginate(20)->withQueryString()->through(function ($card) use ($type) {
             $expires = $card->owner_plan_validity ? Carbon::parse($card->owner_plan_validity) : null;
+            $plan    = json_decode($card->owner_plan_details ?? '', true) ?: [];
+            $limited = (int) $card->theme_id >= self::LIMITED_THEMES[0] && (int) $card->theme_id <= self::LIMITED_THEMES[1];
 
             return [
                 'id'           => $card->card_id,
                 'type'         => $type,
                 'title'        => $card->title,
+                'logo'         => $card->profile ? asset($card->profile) : null,
+                'enabled'      => $card->card_status === 'activated',
+                // Which of the owner's pages exist for this card (plan features and theme)
+                'menu'         => [
+                    'analytics'    => ! empty($plan['advanced_analytics']),
+                    'newsletters'  => $type === 'store' || ! $limited,
+                    'appointments' => $type === 'vcard' && ! empty($plan['appointment']),
+                    'bookings'     => $type === 'vcard' && ! $limited && ! empty($plan['service_booking']),
+                ],
                 'url'          => url($card->card_url),
                 'customDomain' => $card->custom_domain ?: null,
                 'featured'     => (bool) $card->show_in_showcase,

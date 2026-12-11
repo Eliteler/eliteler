@@ -513,6 +513,38 @@
             }
         }
 
+        // Copy the card link shown under the card name
+        function copyCardLink(el) {
+            "use strict";
+            const url = el.getAttribute('data-card-link');
+            const done = function() {
+                el.classList.remove('text-muted');
+                el.classList.add('text-success');
+                setTimeout(function() {
+                    el.classList.remove('text-success');
+                    el.classList.add('text-muted');
+                }, 1500);
+            };
+            const fallback = function() {
+                const input = document.createElement('textarea');
+                input.value = url;
+                input.style.position = 'fixed';
+                input.style.opacity = '0';
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    done();
+                } catch (e) {}
+                document.body.removeChild(input);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(done, fallback);
+            } else {
+                fallback();
+            }
+        }
+
         // Trigger Duplicate Card Modal
         function duplicateCard(id, type) {
             "use strict";

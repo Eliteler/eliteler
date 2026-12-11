@@ -92,11 +92,11 @@ class CardController extends Controller
                         }
                         return '<span class="badge bg-secondary-lt px-2 py-1 text-uppercase fw-semibold">' . e(ucfirst($type)) . '</span>';
                     })
-                    ->editColumn('title', function ($card) {
+                    ->editColumn('title', function ($card) use ($config) {
                         $profileImg = !empty($card->profile) ? asset($card->profile) : null;
                         $avatarHtml = $profileImg
-                            ? '<span class="avatar avatar-sm rounded me-2 card-logo" style="background-image: url(' . $profileImg . ')"></span>'
-                            : '<span class="avatar avatar-sm rounded bg-primary-lt me-2 card-logo"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-id" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><line x1="15" y1="8" x2="17" y2="8" /><line x1="15" y1="12" x2="17" y2="12" /><line x1="7" y1="16" x2="17" y2="16" /></svg></span>';
+                            ? '<span class="avatar rounded me-2 card-logo" style="background-image: url(' . $profileImg . ')"></span>'
+                            : '<span class="avatar rounded bg-primary-lt me-2 card-logo"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-id" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><line x1="15" y1="8" x2="17" y2="8" /><line x1="15" y1="12" x2="17" y2="12" /><line x1="7" y1="16" x2="17" y2="16" /></svg></span>';
 
                         // Truncate subtitle and add hover tooltip
                         $fullSubTitle  = $card->sub_title ?? '';
@@ -107,6 +107,21 @@ class CardController extends Controller
                             $subTitleHtml = '<div class="text-muted small card-description" data-bs-toggle="tooltip" data-bs-placement="bottom" title="' . e($fullSubTitle) . '" style="cursor: pointer; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' . e($shortSubTitle) . '</div>';
                         }
 
+                        // Card link shown in the list itself (it used to be only inside the Actions menu)
+                        $cardSlug = !empty($card->card_url) ? $card->card_url : $card->card_id;
+                        if (!empty($card->custom_domain)) {
+                            $cardLink = 'https://' . $card->custom_domain;
+                        } else {
+                            $isSubdomain = isset($config[46]) && $config[46]->config_value == '1';
+                            $cardLink    = $isSubdomain
+                                ? route('subdomain.profile', ['cardname' => $cardSlug])
+                                : route('profile', ['id' => $cardSlug]);
+                        }
+                        $linkHtml = '<div class="d-flex align-items-center gap-1 small card-link-row">
+                            <a href="' . e($cardLink) . '" target="_blank" rel="noopener" dir="ltr" class="text-primary text-truncate" style="max-width: 240px;">' . e(preg_replace('#^https?://#', '', $cardLink)) . '</a>
+                            <a href="#" class="text-muted flex-shrink-0" title="' . e(__('Copy link')) . '" aria-label="' . e(__('Copy link')) . '" data-card-link="' . e($cardLink) . '" onclick="copyCardLink(this); return false;"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg></a>
+                        </div>';
+
                         return '<div class="d-flex align-items-center">
                             ' . $avatarHtml . '
                             <div style="min-width: 0;">
@@ -114,6 +129,7 @@ class CardController extends Controller
                                     <a href="' . route('user.edit.card', $card->card_id) . '" class="text-reset text-decoration-none">' . e($card->title) . '</a>
                                 </div>
                                 ' . $subTitleHtml . '
+                                ' . $linkHtml . '
                             </div>
                         </div>';
                     })

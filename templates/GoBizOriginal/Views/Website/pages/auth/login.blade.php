@@ -228,7 +228,7 @@
                             <p class="text-gray-500 text-sm">
                                 <span>{{ __('If you do not have an account?') }}</span>
                                 <a class="hover:text-gray-800 hover:font-bold"
-                                    href="{{ route('register') }}">{{ __('Create free account') }}</a>
+                                    href="{{ route('register') }}">{{ __('Order Your Card Now') }}</a>
                             </p>
                         @endif
 

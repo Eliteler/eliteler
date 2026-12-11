@@ -115,6 +115,35 @@
         white-space: nowrap !important;
     }
 
+    /* Eliteler: keep every menu item on one line beside the order button */
+    html body .demo-nav-link {
+        white-space: nowrap;
+    }
+
+    @media screen and (min-width: 1436px) and (max-width: 1600px) {
+        html body .demo-nav-link {
+            margin-right: 1.15rem !important;
+        }
+    }
+
+    /* Eliteler: larger site logo (the artwork is square, so it is sized by height) */
+    .logo-wrapper {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .site-logo {
+        width: auto !important;
+        height: 96px !important;
+        max-width: 240px;
+    }
+
+    @media (max-width: 768px) {
+        .site-logo {
+            height: 72px !important;
+        }
+    }
+
     /* RTL Logo Margin Fix: Remove mr-14 in RTL mode */
     html[dir="rtl"] .logo-wrapper,
     [dir="rtl"] .logo-wrapper {
@@ -347,7 +376,7 @@
                                                 <div
                                                     class="absolute top-0 left-0 transform -translate-y-full group-hover:-translate-y-0 h-full w-full bg-gray-900 transition ease-in-out duration-500">
                                                 </div>
-                                                <p class="relative z-10 group-hover:text-white">{{ __('Sign Up') }}</p>
+                                                <p class="relative z-10 group-hover:text-white whitespace-nowrap">{{ __('Order Card') }}</p>
                                             </a>
                                         </div>
                                     @endif
@@ -581,7 +610,7 @@
                                                 class="absolute top-0 left-0 transform -translate-y-full group-hover:-translate-y-0 h-full w-full bg-gradient-cyan transition ease-in-out duration-500">
                                             </div>
                                             <div class="py-2 px-5 bg-white rounded-lg">
-                                                <p class="relative z-10">{{ __('Try now') }}</p>
+                                                <p class="relative z-10">{{ __('Order Your Card Now') }}</p>
                                             </div>
                                         </a>
                                     </div>

@@ -54,7 +54,7 @@
                         @if (Route::has('register'))
                             <li class="mb-4"><a
                                     class="font-heading font-medium text-base text-gray-900 hover:text-gray-700"
-                                    href="{{ route('register') }}">{{ __('Register') }}</a></li>
+                                    href="{{ route('register') }}">{{ __('Order Your Card Now') }}</a></li>
                         @endif
 
                         @if ($pages[195]->page_name == 'contact' && $pages[195]->status == 'active')

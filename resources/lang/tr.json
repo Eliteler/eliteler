@@ -6925,5 +6925,19 @@
   "Functional": "İşlevsel",
   "Remembers your settings and preferences across sessions.": "Sessiyonlar boyunca ayarlarınızı ve tercihlerinizi hatırlıyor.",
   "Used to measure and personalize marketing communications.": "Pazarlama iletişimini ölçmek ve kişiselleştirmek için kullanılır.",
-  "Save Preferences": "Seçenekleri Kaydet"
+  "Save Preferences": "Seçenekleri Kaydet",
+  "Order Your Card Now": "Kartını Şimdi Sipariş Et",
+  "Order Card": "Sipariş Ver",
+  "Duplicate card": "Kartı çoğalt",
+  "Duplicate store": "Mağazayı çoğalt",
+  "Delete card": "Kartı sil",
+  "Delete store": "Mağazayı sil",
+  "Enable card": "Kartı etkinleştir",
+  "Disable card": "Kartı devre dışı bırak",
+  "Enable store": "Mağazayı etkinleştir",
+  "Disable store": "Mağazayı devre dışı bırak",
+  ":title was duplicated.": ":title çoğaltıldı.",
+  ":title was deleted.": ":title silindi.",
+  ":title is now enabled.": ":title etkinleştirildi.",
+  ":title is now disabled.": ":title devre dışı bırakıldı."
 }
