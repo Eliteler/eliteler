@@ -39,13 +39,17 @@ class WhatsAppChatButtonController extends Controller
         $contacts = [];
         for ($i = 1; $i <= self::MAX_CONTACTS; $i++) {
             $keys = self::slotKeys($i);
-            $number = preg_replace('/[^0-9]/', '', (string) ($config[$keys['number']] ?? ''));
+            $stored = wa_number_keep_plus($config[$keys['number']] ?? '');
+            $number = ltrim($stored, '+');
             if ($number === '') {
                 continue;
             }
             $contacts[] = [
                 'name'    => (string) ($config[$keys['name']] ?? ''),
+                // digits only: wa.me / api.whatsapp.com links are built from this
                 'number'  => $number,
+                // as saved, with the "+" when the administrator typed one
+                'display' => $stored,
                 'message' => (string) ($config[$keys['message']] ?? ''),
             ];
         }
@@ -61,19 +65,20 @@ class WhatsAppChatButtonController extends Controller
             'values' => [
                 'show_whatsapp_chatbot'                   => (string) ($config['show_whatsapp_chatbot'] ?? '0') === '1',
                 'show_whatsapp_chatbot_on_customer_panel' => (string) ($config['show_whatsapp_chatbot_on_customer_panel'] ?? '0') === '1',
-                'contacts'                                => self::contacts(),
+                // the form shows the numbers as they were typed (with "+")
+                'contacts'                                => array_map(fn ($c) => ['name' => $c['name'], 'number' => $c['display'], 'message' => $c['message']], self::contacts()),
             ],
         ]);
     }
 
     public function whatsAppChatButtonSettingsUpdate(Request $request)
     {
-        // wa.me links need digits only, with the country code
+        // Stored as typed (a leading "+" is kept); links use the digits only, see contacts()
         $contacts = collect((array) $request->input('contacts', []))
             ->take(self::MAX_CONTACTS)
             ->map(fn ($c) => [
                 'name'    => trim((string) ($c['name'] ?? '')),
-                'number'  => preg_replace('/[^0-9]/', '', (string) ($c['number'] ?? '')),
+                'number'  => wa_number_keep_plus($c['number'] ?? ''),
                 'message' => trim((string) ($c['message'] ?? '')),
             ])
             ->filter(fn ($c) => $c['number'] !== '' || $c['name'] !== '' || $c['message'] !== '')
@@ -88,12 +93,12 @@ class WhatsAppChatButtonController extends Controller
             'show_whatsapp_chatbot_on_customer_panel' => 'required|boolean',
             'contacts'                                => [$shown ? 'required' : 'nullable', 'array', 'max:' . self::MAX_CONTACTS],
             'contacts.*.name'                         => 'nullable|string|max:50',
-            'contacts.*.number'                       => ['required', 'digits_between:8,15'],
+            'contacts.*.number'                       => ['required', 'regex:/^\+?[0-9]{8,15}$/'],
             'contacts.*.message'                      => 'nullable|string|max:500',
         ], [
             'contacts.required'               => __('Add at least one WhatsApp number.'),
             'contacts.*.number.required'      => __('Enter the WhatsApp number for this contact.'),
-            'contacts.*.number.digits_between' => __('Use the full number with country code, like 919876543210.'),
+            'contacts.*.number.regex'          => __('Use the full number with country code, like 919876543210.'),
         ], [
             'contacts.*.name'    => __('contact name'),
             'contacts.*.number'  => __('WhatsApp number'),

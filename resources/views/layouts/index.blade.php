@@ -210,7 +210,7 @@
                                 $numKey = $i == 1 ? 'whatsapp_chatbot_mobile_number' : "whatsapp_chatbot_mobile_number_{$i}";
                                 $msgKey = $i == 1 ? 'whatsapp_chatbot_message' : "whatsapp_chatbot_message_{$i}";
                                 $nameKey = "whatsapp_chatbot_name_{$i}";
-                                $num = $wp_configs[$numKey] ?? null;
+                                $num = preg_replace('/[^0-9]/', '', (string) ($wp_configs[$numKey] ?? ''));
                                 $msg = $wp_configs[$msgKey] ?? '';
                                 $name = $wp_configs[$nameKey] ?? '';
                             @endphp

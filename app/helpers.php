@@ -574,3 +574,22 @@ if (! function_exists('card_vcard_photo')) {
         }
     }
 }
+
+if (! function_exists('wa_number_keep_plus')) {
+    /**
+     * Normalize a WhatsApp number for storage: digits only, and a leading "+"
+     * is kept when the user typed one (spaces, dashes and brackets are removed).
+     * Links (wa.me / api.whatsapp.com) must still be built from the digits alone.
+     */
+    function wa_number_keep_plus($value): string
+    {
+        $value  = trim((string) $value);
+        $digits = preg_replace('/[^0-9]/', '', $value);
+
+        if ($digits === '') {
+            return '';
+        }
+
+        return (str_starts_with($value, '+') ? '+' : '') . $digits;
+    }
+}
