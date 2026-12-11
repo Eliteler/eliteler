@@ -166,14 +166,14 @@
         function chooseCardType(selectedCard) {
             var selectedCardValue = selectedCard.value;
             if (selectedCardValue == "business") {
-                window.location = `{{ route('user.create.card', 'type=business') }}`;
+                window.location = `{{ route('user.create.card', ['type' => 'business']) }}`;
             } else if (selectedCardValue == "custom") {
-                window.location = `{{ route('user.create.card', 'type=custom') }}`;
+                window.location = `{{ route('user.create.card', ['type' => 'custom']) }}`;
             } else if (selectedCardValue == "aibuilder" && {{ $is_ai_generator_enabled == 1 ? 'true' : 'false' }} &&
                 {{ Route::has('user.aibuilder') ? 'true' : 'false' }}) {
                 window.location = `{{ Route::has('user.aibuilder') ? route('user.aibuilder') : '#' }}`;
             } else if (selectedCardValue == "personal") {
-                window.location = `{{ route('user.create.card', 'type=personal') }}`;
+                window.location = `{{ route('user.create.card', ['type' => 'personal']) }}`;
             } else {
                 window.location = `{{ route('user.create.card') }}?type=${selectedCardValue}`;
             }
